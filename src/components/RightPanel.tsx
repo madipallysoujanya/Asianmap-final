@@ -1,0 +1,199 @@
+import { useState } from 'react';
+import { FaUsers, FaMapMarkedAlt, FaExclamationTriangle, FaShieldAlt, FaFileAlt } from "react-icons/fa";
+import { TiExport } from "react-icons/ti";
+import PieChart from './charts/PieChart';
+import BarChart from './charts/BarChart';
+import { RiskData } from '../data/riskData';
+
+interface RightPanelProps {
+  riskData: RiskData | null;
+}
+
+export default function RightPanel({ riskData }: RightPanelProps) {
+  const [activeTab, setActiveTab] = useState<string>("exposure");
+
+  // Default data to show when nothing is selected
+  const defaultAgeData = [18.4, 11.2, 35.3, 15.6, 19.5];
+  const defaultAgeLabels = ["0-14", "15-24", "25-54", "55-64", "65 and above"];
+  const defaultLocationData = [50, 100, 30, 40, 60];
+  const defaultLocationLabels = ['Central Area', 'Bukit Merah', 'Central Water Catchment', 'Marine Parade', 'Outram'];
+  const defaultTotalExposure = 280;
+  const defaultLocationImpacts = [
+    { location_name: "Central Area", impacted_exposure: 50, death_toll: 20, coords: [1.29, 103.85] as [number, number] },
+    { location_name: "Bukit Merah", impacted_exposure: 100, death_toll: 30, coords: [1.28, 103.81] as [number, number] },
+    { location_name: "Central Water Catchment", impacted_exposure: 30, death_toll: 15, coords: [1.38, 103.80] as [number, number] },
+    { location_name: "Marine Parade", impacted_exposure: 40, death_toll: 25, coords: [1.30, 103.91] as [number, number] }
+  ];
+
+  // Use risk data if available, otherwise use defaults
+  const ageLabels = riskData?.age_demographics.map(d => d.age_group) || defaultAgeLabels;
+  const ageSeries = riskData?.age_demographics.map(d => d.percentage) || defaultAgeData;
+
+  const locationCategories = riskData?.location_impacts.map(l => l.location_name) || defaultLocationLabels;
+  const locationSeries = riskData?.location_impacts.map(l => l.impacted_exposure) || defaultLocationData;
+
+  const totalExposure = riskData?.total_exposure || defaultTotalExposure;
+  const pandemicName = riskData?.pandemic_name || "COVID-19";
+  const locationImpacts = riskData?.location_impacts || defaultLocationImpacts;
+
+  const tabs = [
+    { label: "Exposure", value: "exposure", icon: <FaUsers className="w-4 h-4" /> },
+    { label: "Loss", value: "loss", icon: <FaMapMarkedAlt className="w-4 h-4" /> },
+    { label: "Incident", value: "incident", icon: <FaExclamationTriangle className="w-4 h-4" /> },
+    { label: "Protection Gap", value: "protection", icon: <FaShieldAlt className="w-4 h-4" /> },
+    { label: "Insurance", value: "insurance", icon: <FaFileAlt className="w-4 h-4" /> },
+  ];
+
+  return (
+    <div className="h-full bg-white flex flex-col">
+      {/* Tabs Header */}
+      <div className="bg-[#020264] flex border-b border-gray-200">
+        {tabs.map((tab) => (
+          <button
+            key={tab.value}
+            onClick={() => setActiveTab(tab.value)}
+            className={`flex-1 flex items-center justify-center gap-2 py-3 px-2 text-xs font-medium transition-colors ${
+              activeTab === tab.value
+                ? 'bg-white text-[#020264] border-b-2 border-[#2B83F6]'
+                : 'text-white hover:bg-[#1a1a8a]'
+            }`}
+          >
+            {tab.icon}
+            <span className="hidden lg:inline">{tab.label}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Tabs Content */}
+      <div className="flex-1 overflow-y-auto p-4">
+        {activeTab === 'exposure' && (
+          <div>
+            {/* Select Dropdowns and Export */}
+            <div className="grid grid-cols-3 gap-2 mb-4">
+              <div className="col-span-1">
+                <select className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded bg-white appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-500">
+                  <option value="">2025</option>
+                  <option value="2022">2022</option>
+                  <option value="2023">2023</option>
+                  <option value="2024">2024</option>
+                  <option value="2025">2025</option>
+                </select>
+              </div>
+              <div className="col-span-1">
+                <select className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded bg-white appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-blue-500">
+                  <option value="">Select Return Period</option>
+                  <option value="1">1 Year</option>
+                  <option value="5">5 Years</option>
+                  <option value="10">10 Years</option>
+                </select>
+              </div>
+              <div className="col-span-1">
+                <button className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded flex items-center justify-center gap-1 hover:bg-gray-50 transition-colors">
+                  <TiExport className="text-base" /> Export
+                </button>
+              </div>
+            </div>
+
+            {/* Demography Section */}
+            <div className="bg-[#020264] text-white text-center py-2 mb-4 rounded-sm">
+              <h3 className="text-sm font-bold">Demography</h3>
+            </div>
+
+            {/* Charts Grid */}
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className="border border-gray-200 rounded p-3">
+                <h4 className="text-center text-xs font-semibold text-gray-700 mb-2">Age</h4>
+                <PieChart series={ageSeries} labels={ageLabels} />
+              </div>
+
+              <div className="border border-gray-200 rounded p-3">
+                <h4 className="text-center text-xs font-semibold text-gray-700 mb-2">Location</h4>
+                <BarChart series={locationSeries} categories={locationCategories} />
+              </div>
+            </div>
+
+            {/* Population Label */}
+            <div className="text-center text-xs text-gray-600 mb-4">
+              <p className="font-semibold">Population (1US$ Million)</p>
+            </div>
+
+            {/* Pandemic Impact Table */}
+            <div className="border border-gray-300 rounded overflow-hidden">
+              <table className="w-full text-xs">
+                <thead className="bg-gray-100">
+                  <tr>
+                    <th colSpan={4} className="px-2 py-2 text-center font-bold text-gray-800 border-b border-gray-300">
+                      Recent Pandemic Impact - US$ {totalExposure} Million
+                    </th>
+                  </tr>
+                </thead>
+                <thead className="bg-white">
+                  <tr className="border-b border-gray-300">
+                    <th className="px-2 py-2 text-left font-semibold text-gray-700 border-r border-gray-300">
+                      Location Impacted
+                    </th>
+                    <th className="px-2 py-2 text-left font-semibold text-gray-700 border-r border-gray-300">
+                      Impacted Exposure (US$ Million)
+                    </th>
+                    <th className="px-2 py-2 text-left font-semibold text-gray-700 border-r border-gray-300">
+                      Death Toll (Lives)
+                    </th>
+                    <th className="px-2 py-2 text-left font-semibold text-gray-700">
+                      Pandemic Name
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {locationImpacts.map((row, index) => (
+                    <tr key={index} className="hover:bg-gray-50">
+                      <td className="px-2 py-2 text-gray-800 border-r border-gray-200">
+                        {row.location_name}
+                      </td>
+                      <td className="px-2 py-2 text-gray-800 border-r border-gray-200">
+                        {row.impacted_exposure}
+                      </td>
+                      <td className="px-2 py-2 text-gray-800 border-r border-gray-200">
+                        {row.death_toll}
+                      </td>
+                      <td className="px-2 py-2 text-gray-800">
+                        {pandemicName}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'loss' && (
+          <div className="text-center py-12 text-gray-500">
+            <FaMapMarkedAlt className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <p className="text-sm">Loss data will be displayed here</p>
+          </div>
+        )}
+
+        {activeTab === 'incident' && (
+          <div className="text-center py-12 text-gray-500">
+            <FaExclamationTriangle className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <p className="text-sm">Incident data will be displayed here</p>
+          </div>
+        )}
+
+        {activeTab === 'protection' && (
+          <div className="text-center py-12 text-gray-500">
+            <FaShieldAlt className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <p className="text-sm">Protection gap analysis will be displayed here</p>
+          </div>
+        )}
+
+        {activeTab === 'insurance' && (
+          <div className="text-center py-12 text-gray-500">
+            <FaFileAlt className="w-16 h-16 mx-auto mb-4 text-gray-400" />
+            <p className="text-sm">Insurance data will be displayed here</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
