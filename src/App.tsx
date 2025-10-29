@@ -162,9 +162,9 @@ function App() {
         </aside>
       </div>
 
-      {/* <footer className="bg-gradient-to-r from-[#020264] to-[#1e3a8a] text-white text-center py-2 text-xs">
+      <footer className="bg-gradient-to-r from-[#020264] to-[#1e3a8a] text-white text-center py-2 text-xs">
         Copyright © 2025 Asia Risk Platform. All rights reserved
-      </footer> */}
+      </footer>
     </div>
   );
 }

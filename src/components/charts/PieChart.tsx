@@ -19,7 +19,7 @@ const PieChart: React.FC<PieChartProps> = ({
     colors: ["#7a46fd", "#e03db4", "#e5971a", "#28b870", "#00b0e6"],
     labels: labels,
     title: {
-      text: "Age Demographics",
+      // text: "Age Demographics",
       align: "left",
       style: { fontSize: "13px", fontWeight: "bold", color: "#8c9097" }
     },
