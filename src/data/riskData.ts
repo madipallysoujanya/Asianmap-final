@@ -4,6 +4,7 @@ export interface LocationData {
   location_name: string;
   impacted_exposure: number;
   death_toll: number;
+  pandemic_name?: string;
   coords: [number, number];
 }
 
@@ -43,11 +44,11 @@ export const RISK_DATABASE: RiskData[] = [
       { age_group: "65 and above", percentage: 19.5 }
     ],
     location_impacts: [
-      { location_name: "Central Area", impacted_exposure: 50, death_toll: 20, coords: [1.29, 103.85] },
-      { location_name: "Bukit Merah", impacted_exposure: 100, death_toll: 30, coords: [1.28, 103.81] },
-      { location_name: "Central Water Catchment", impacted_exposure: 30, death_toll: 15, coords: [1.38, 103.80] },
-      { location_name: "Marine Parade", impacted_exposure: 40, death_toll: 25, coords: [1.30, 103.91] },
-      { location_name: "Outram", impacted_exposure: 60, death_toll: 18, coords: [1.28, 103.84] }
+      { location_name: "Central Area", impacted_exposure: 50, death_toll: 20, pandemic_name: "COVID-19", coords: [1.29, 103.85] },
+      { location_name: "Bukit Merah", impacted_exposure: 100, death_toll: 30, pandemic_name: "Measles", coords: [1.28, 103.81] },
+      { location_name: "Central Water Catchment", impacted_exposure: 30, death_toll: 15, pandemic_name: "Measles", coords: [1.38, 103.80] },
+      { location_name: "Marine Parade", impacted_exposure: 40, death_toll: 25, pandemic_name: "Influenza A(H1N1)", coords: [1.30, 103.91] },
+      { location_name: "Outram", impacted_exposure: 60, death_toll: 18, pandemic_name: "COVID-19", coords: [1.28, 103.84] }
     ],
     map_center: [1.3521, 103.8198],
     map_zoom: 11,
@@ -73,10 +74,10 @@ export const RISK_DATABASE: RiskData[] = [
       { age_group: "65 and above", percentage: 11.6 }
     ],
     location_impacts: [
-      { location_name: "Jurong West", impacted_exposure: 120, death_toll: 35, coords: [1.34, 103.71] },
-      { location_name: "Clementi", impacted_exposure: 80, death_toll: 28, coords: [1.31, 103.76] },
-      { location_name: "Bukit Batok", impacted_exposure: 70, death_toll: 22, coords: [1.35, 103.75] },
-      { location_name: "Choa Chu Kang", impacted_exposure: 50, death_toll: 15, coords: [1.38, 103.74] }
+      { location_name: "Jurong West", impacted_exposure: 120, death_toll: 35, pandemic_name: "Influenza A(H1N1)", coords: [1.34, 103.71] },
+      { location_name: "Clementi", impacted_exposure: 80, death_toll: 28, pandemic_name: "Influenza A(H1N1)", coords: [1.31, 103.76] },
+      { location_name: "Bukit Batok", impacted_exposure: 70, death_toll: 22, pandemic_name: "Influenza A(H1N1)", coords: [1.35, 103.75] },
+      { location_name: "Choa Chu Kang", impacted_exposure: 50, death_toll: 15, pandemic_name: "Influenza A(H1N1)", coords: [1.38, 103.74] }
     ],
     map_center: [1.34, 103.72],
     map_zoom: 12,
@@ -102,11 +103,11 @@ export const RISK_DATABASE: RiskData[] = [
       { age_group: "65 and above", percentage: 8.2 }
     ],
     location_impacts: [
-      { location_name: "Johor Bahru", impacted_exposure: 150, death_toll: 45, coords: [1.47, 103.76] },
-      { location_name: "Senai", impacted_exposure: 80, death_toll: 25, coords: [1.58, 103.6] },
-      { location_name: "Pasir Gudang", impacted_exposure: 90, death_toll: 30, coords: [1.48, 103.9] },
-      { location_name: "Tebrau", impacted_exposure: 60, death_toll: 18, coords: [1.52, 103.74] },
-      { location_name: "Sungai Tiram", impacted_exposure: 40, death_toll: 12, coords: [1.48, 104.05] }
+      { location_name: "Johor Bahru", impacted_exposure: 150, death_toll: 45, pandemic_name: "Measles", coords: [1.47, 103.76] },
+      { location_name: "Senai", impacted_exposure: 80, death_toll: 25, pandemic_name: "Measles", coords: [1.58, 103.6] },
+      { location_name: "Pasir Gudang", impacted_exposure: 90, death_toll: 30, pandemic_name: "Measles", coords: [1.48, 103.9] },
+      { location_name: "Tebrau", impacted_exposure: 60, death_toll: 18, pandemic_name: "Measles", coords: [1.52, 103.74] },
+      { location_name: "Sungai Tiram", impacted_exposure: 40, death_toll: 12, pandemic_name: "Measles", coords: [1.48, 104.05] }
     ],
     map_center: [1.47, 103.76],
     map_zoom: 10,
@@ -131,10 +132,10 @@ export const RISK_DATABASE: RiskData[] = [
       { age_group: "65 and above", percentage: 7.0 }
     ],
     location_impacts: [
-      { location_name: "Petaling Jaya", impacted_exposure: 180, death_toll: 52, coords: [3.10, 101.65] },
-      { location_name: "Shah Alam", impacted_exposure: 150, death_toll: 45, coords: [3.07, 101.50] },
-      { location_name: "Subang Jaya", impacted_exposure: 120, death_toll: 38, coords: [3.04, 101.58] },
-      { location_name: "Klang", impacted_exposure: 100, death_toll: 30, coords: [3.03, 101.45] }
+      { location_name: "Petaling Jaya", impacted_exposure: 180, death_toll: 52, pandemic_name: "Dengue Fever", coords: [3.10, 101.65] },
+      { location_name: "Shah Alam", impacted_exposure: 150, death_toll: 45, pandemic_name: "Dengue Fever", coords: [3.07, 101.50] },
+      { location_name: "Subang Jaya", impacted_exposure: 120, death_toll: 38, pandemic_name: "Dengue Fever", coords: [3.04, 101.58] },
+      { location_name: "Klang", impacted_exposure: 100, death_toll: 30, pandemic_name: "Dengue Fever", coords: [3.03, 101.45] }
     ],
     map_center: [3.07, 101.58],
     map_zoom: 10,
@@ -160,11 +161,11 @@ export const RISK_DATABASE: RiskData[] = [
       { age_group: "65 and above", percentage: 7.0 }
     ],
     location_impacts: [
-      { location_name: "Central Jakarta", impacted_exposure: 200, death_toll: 65, coords: [-6.18, 106.83] },
-      { location_name: "North Jakarta", impacted_exposure: 150, death_toll: 48, coords: [-6.13, 106.85] },
-      { location_name: "West Jakarta", impacted_exposure: 140, death_toll: 45, coords: [-6.17, 106.75] },
-      { location_name: "South Jakarta", impacted_exposure: 120, death_toll: 38, coords: [-6.28, 106.82] },
-      { location_name: "East Jakarta", impacted_exposure: 70, death_toll: 22, coords: [-6.22, 106.92] }
+      { location_name: "Central Jakarta", impacted_exposure: 200, death_toll: 65, pandemic_name: "Tuberculosis", coords: [-6.18, 106.83] },
+      { location_name: "North Jakarta", impacted_exposure: 150, death_toll: 48, pandemic_name: "Tuberculosis", coords: [-6.13, 106.85] },
+      { location_name: "West Jakarta", impacted_exposure: 140, death_toll: 45, pandemic_name: "Tuberculosis", coords: [-6.17, 106.75] },
+      { location_name: "South Jakarta", impacted_exposure: 120, death_toll: 38, pandemic_name: "Tuberculosis", coords: [-6.28, 106.82] },
+      { location_name: "East Jakarta", impacted_exposure: 70, death_toll: 22, pandemic_name: "Tuberculosis", coords: [-6.22, 106.92] }
     ],
     map_center: [-6.21, 106.85],
     map_zoom: 11,
@@ -188,10 +189,10 @@ export const RISK_DATABASE: RiskData[] = [
       { age_group: "65 and above", percentage: 7.7 }
     ],
     location_impacts: [
-      { location_name: "Medan Kota", impacted_exposure: 130, death_toll: 42, coords: [3.59, 98.68] },
-      { location_name: "Medan Timur", impacted_exposure: 100, death_toll: 32, coords: [3.60, 98.70] },
-      { location_name: "Medan Barat", impacted_exposure: 90, death_toll: 28, coords: [3.58, 98.65] },
-      { location_name: "Medan Selatan", impacted_exposure: 70, death_toll: 22, coords: [3.56, 98.67] }
+      { location_name: "Medan Kota", impacted_exposure: 130, death_toll: 42, pandemic_name: "Malaria", coords: [3.59, 98.68] },
+      { location_name: "Medan Timur", impacted_exposure: 100, death_toll: 32, pandemic_name: "Malaria", coords: [3.60, 98.70] },
+      { location_name: "Medan Barat", impacted_exposure: 90, death_toll: 28, pandemic_name: "Malaria", coords: [3.58, 98.65] },
+      { location_name: "Medan Selatan", impacted_exposure: 70, death_toll: 22, pandemic_name: "Malaria", coords: [3.56, 98.67] }
     ],
     map_center: [3.59, 98.67],
     map_zoom: 12,
@@ -217,10 +218,10 @@ export const RISK_DATABASE: RiskData[] = [
       { age_group: "65 and above", percentage: 9.0 }
     ],
     location_impacts: [
-      { location_name: "Phra Nakhon", impacted_exposure: 160, death_toll: 50, coords: [13.75, 100.50] },
-      { location_name: "Bangkok Noi", impacted_exposure: 130, death_toll: 42, coords: [13.77, 100.48] },
-      { location_name: "Pathum Wan", impacted_exposure: 110, death_toll: 35, coords: [13.74, 100.53] },
-      { location_name: "Bang Rak", impacted_exposure: 110, death_toll: 33, coords: [13.72, 100.52] }
+      { location_name: "Phra Nakhon", impacted_exposure: 160, death_toll: 50, pandemic_name: "Cholera", coords: [13.75, 100.50] },
+      { location_name: "Bangkok Noi", impacted_exposure: 130, death_toll: 42, pandemic_name: "Cholera", coords: [13.77, 100.48] },
+      { location_name: "Pathum Wan", impacted_exposure: 110, death_toll: 35, pandemic_name: "Cholera", coords: [13.74, 100.53] },
+      { location_name: "Bang Rak", impacted_exposure: 110, death_toll: 33, pandemic_name: "Cholera", coords: [13.72, 100.52] }
     ],
     map_center: [13.75, 100.50],
     map_zoom: 12,
